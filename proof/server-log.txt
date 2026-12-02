@@ -1,0 +1,8 @@
+▲ Next.js 16.4.6
+- Local:         http://localhost:3105
+- Network:       http://10.94.8.229:3105
+✓ Ready in 302ms
+⚠ Warning: Next.js ignored package-lock.json in C:\Users\Yusuf Abdi because it would include your home directory (C:\Users\Yusuf Abdi).
+ To use this directory, set `outputFileTracingRoot` in your Next.js config.
+
+✓ Running next.config.ts took 104ms

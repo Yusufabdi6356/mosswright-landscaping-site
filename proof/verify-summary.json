@@ -1,0 +1,11 @@
+{
+  "ranAt": "2026-12-02T12:02:56.628Z",
+  "browser": "Microsoft Edge (installed) via playwright-core, channel msedge, headless",
+  "overflowChecks": "24/24 pass",
+  "menuChecks": "4/4 pass",
+  "axeRuns": "12/12 with no serious or critical issues",
+  "axeTotalViolations": 0,
+  "formChecks": "4/4 pass",
+  "seoChecks": "6/6 pages pass",
+  "failures": []
+}

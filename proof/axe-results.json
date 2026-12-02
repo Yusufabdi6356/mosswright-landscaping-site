@@ -1,0 +1,86 @@
+[
+  {
+    "page": "/",
+    "width": 375,
+    "passes": 42,
+    "violations": [],
+    "seriousOrCritical": 0
+  },
+  {
+    "page": "/",
+    "width": 1440,
+    "passes": 41,
+    "violations": [],
+    "seriousOrCritical": 0
+  },
+  {
+    "page": "/services",
+    "width": 375,
+    "passes": 40,
+    "violations": [],
+    "seriousOrCritical": 0
+  },
+  {
+    "page": "/services",
+    "width": 1440,
+    "passes": 38,
+    "violations": [],
+    "seriousOrCritical": 0
+  },
+  {
+    "page": "/about",
+    "width": 375,
+    "passes": 41,
+    "violations": [],
+    "seriousOrCritical": 0
+  },
+  {
+    "page": "/about",
+    "width": 1440,
+    "passes": 40,
+    "violations": [],
+    "seriousOrCritical": 0
+  },
+  {
+    "page": "/gallery",
+    "width": 375,
+    "passes": 41,
+    "violations": [],
+    "seriousOrCritical": 0
+  },
+  {
+    "page": "/gallery",
+    "width": 1440,
+    "passes": 40,
+    "violations": [],
+    "seriousOrCritical": 0
+  },
+  {
+    "page": "/contact",
+    "width": 375,
+    "passes": 46,
+    "violations": [],
+    "seriousOrCritical": 0
+  },
+  {
+    "page": "/contact",
+    "width": 1440,
+    "passes": 46,
+    "violations": [],
+    "seriousOrCritical": 0
+  },
+  {
+    "page": "/quote",
+    "width": 375,
+    "passes": 43,
+    "violations": [],
+    "seriousOrCritical": 0
+  },
+  {
+    "page": "/quote",
+    "width": 1440,
+    "passes": 43,
+    "violations": [],
+    "seriousOrCritical": 0
+  }
+]

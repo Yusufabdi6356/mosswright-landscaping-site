@@ -1,0 +1,170 @@
+[
+  {
+    "page": "/",
+    "width": 320,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "pass": true
+  },
+  {
+    "page": "/",
+    "width": 375,
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "pass": true
+  },
+  {
+    "page": "/",
+    "width": 768,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "pass": true
+  },
+  {
+    "page": "/",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "pass": true
+  },
+  {
+    "page": "/services",
+    "width": 320,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "pass": true
+  },
+  {
+    "page": "/services",
+    "width": 375,
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "pass": true
+  },
+  {
+    "page": "/services",
+    "width": 768,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "pass": true
+  },
+  {
+    "page": "/services",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "pass": true
+  },
+  {
+    "page": "/about",
+    "width": 320,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "pass": true
+  },
+  {
+    "page": "/about",
+    "width": 375,
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "pass": true
+  },
+  {
+    "page": "/about",
+    "width": 768,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "pass": true
+  },
+  {
+    "page": "/about",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "pass": true
+  },
+  {
+    "page": "/gallery",
+    "width": 320,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "pass": true
+  },
+  {
+    "page": "/gallery",
+    "width": 375,
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "pass": true
+  },
+  {
+    "page": "/gallery",
+    "width": 768,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "pass": true
+  },
+  {
+    "page": "/gallery",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "pass": true
+  },
+  {
+    "page": "/contact",
+    "width": 320,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "pass": true
+  },
+  {
+    "page": "/contact",
+    "width": 375,
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "pass": true
+  },
+  {
+    "page": "/contact",
+    "width": 768,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "pass": true
+  },
+  {
+    "page": "/contact",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "pass": true
+  },
+  {
+    "page": "/quote",
+    "width": 320,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "pass": true
+  },
+  {
+    "page": "/quote",
+    "width": 375,
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "pass": true
+  },
+  {
+    "page": "/quote",
+    "width": 768,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "pass": true
+  },
+  {
+    "page": "/quote",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "pass": true
+  }
+]

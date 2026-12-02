@@ -1,0 +1,50 @@
+[
+  {
+    "width": 320,
+    "closedBefore": true,
+    "ariaExpandedWhenOpen": true,
+    "visibleWhenOpen": true,
+    "linksInMenu": 7,
+    "closedByEscape": true,
+    "navigatedToGalleryAndClosed": true,
+    "overflowWhileOpen": {
+      "scrollWidth": 320,
+      "innerWidth": 320
+    },
+    "pass": true
+  },
+  {
+    "width": 375,
+    "closedBefore": true,
+    "ariaExpandedWhenOpen": true,
+    "visibleWhenOpen": true,
+    "linksInMenu": 7,
+    "closedByEscape": true,
+    "navigatedToGalleryAndClosed": true,
+    "overflowWhileOpen": {
+      "scrollWidth": 375,
+      "innerWidth": 375
+    },
+    "pass": true
+  },
+  {
+    "width": 768,
+    "closedBefore": true,
+    "ariaExpandedWhenOpen": true,
+    "visibleWhenOpen": true,
+    "linksInMenu": 7,
+    "closedByEscape": true,
+    "navigatedToGalleryAndClosed": true,
+    "overflowWhileOpen": {
+      "scrollWidth": 768,
+      "innerWidth": 768
+    },
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "desktopNavVisible": true,
+    "menuButtonVisible": false,
+    "pass": true
+  }
+]

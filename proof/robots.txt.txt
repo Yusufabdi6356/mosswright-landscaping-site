@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://mosswright.example
+Sitemap: https://mosswright.example/sitemap.xml

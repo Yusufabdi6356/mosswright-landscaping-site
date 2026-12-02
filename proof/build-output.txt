@@ -1,0 +1,36 @@
+
+> mosswright-landscape-site@1.0.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+⚠ Warning: Next.js ignored package-lock.json in C:\Users\Yusuf Abdi because it would include your home directory (C:\Users\Yusuf Abdi).
+ To use this directory, set `turbopack.root` in your Next.js config.
+
+✓ Running next.config.ts took 92ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1113ms
+  Running TypeScript ...
+  Finished TypeScript in 3.1s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/10) ...
+  Generating static pages using 7 workers (2/10) 
+  Generating static pages using 7 workers (4/10) 
+  Generating static pages using 7 workers (7/10) 
+✓ Generating static pages using 7 workers (10/10) in 657ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /contact
+├ ○ /gallery
+├ ○ /quote
+├ ○ /robots.txt
+├ ○ /services
+└ ○ /sitemap.xml
+
+
+○  (Static)  prerendered as static content
+

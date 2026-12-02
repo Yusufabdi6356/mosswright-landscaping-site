@@ -1,0 +1,12 @@
+/          @375   passes=42 serious/critical=0 violations: none
+/          @1440  passes=41 serious/critical=0 violations: none
+/services  @375   passes=40 serious/critical=0 violations: none
+/services  @1440  passes=38 serious/critical=0 violations: none
+/about     @375   passes=41 serious/critical=0 violations: none
+/about     @1440  passes=40 serious/critical=0 violations: none
+/gallery   @375   passes=41 serious/critical=0 violations: none
+/gallery   @1440  passes=40 serious/critical=0 violations: none
+/contact   @375   passes=46 serious/critical=0 violations: none
+/contact   @1440  passes=46 serious/critical=0 violations: none
+/quote     @375   passes=43 serious/critical=0 violations: none
+/quote     @1440  passes=43 serious/critical=0 violations: none

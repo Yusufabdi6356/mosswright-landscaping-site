@@ -1,0 +1,88 @@
+{
+  "pages": [
+    {
+      "page": "/",
+      "title": "Mosswright Landscape Co. | Garden design and landscaping in Wrenhollow",
+      "description": "Garden design, planting, stone paths and rain gardens in Wrenhollow. Every Mosswright project starts with a scaled planting plan and a written price.",
+      "canonical": "https://mosswright.example",
+      "ogTitle": "Mosswright Landscape Co.",
+      "ogDescription": "Garden design, planting, stone paths and rain gardens in Wrenhollow. Every Mosswright project starts with a scaled planting plan and a written price.",
+      "ogImage": "https://mosswright.example/og-image.png",
+      "ogUrl": "https://mosswright.example",
+      "twitterCard": "summary_large_image",
+      "jsonLdType": "LocalBusiness",
+      "pass": true
+    },
+    {
+      "page": "/services",
+      "title": "Services and prices | Mosswright Landscape Co.",
+      "description": "Garden design from $450, planting from $1,200, stone paths and patios from $2,800, rain gardens from $1,600 and seasonal care from $140 a visit.",
+      "canonical": "https://mosswright.example/services",
+      "ogTitle": "Services and prices | Mosswright Landscape Co.",
+      "ogDescription": "Garden design from $450, planting from $1,200, stone paths and patios from $2,800, rain gardens from $1,600 and seasonal care from $140 a visit.",
+      "ogImage": "https://mosswright.example/og-image.png",
+      "ogUrl": "https://mosswright.example/services",
+      "twitterCard": "summary_large_image",
+      "jsonLdType": "LocalBusiness",
+      "pass": true
+    },
+    {
+      "page": "/about",
+      "title": "About us | Mosswright Landscape Co.",
+      "description": "Mosswright is a seven-person design-and-build landscaping crew in Wrenhollow, working in Gullhaven, Sorrel Creek, Foxglove Hill and Ketch Harbor.",
+      "canonical": "https://mosswright.example/about",
+      "ogTitle": "About us | Mosswright Landscape Co.",
+      "ogDescription": "Mosswright is a seven-person design-and-build landscaping crew in Wrenhollow, working in Gullhaven, Sorrel Creek, Foxglove Hill and Ketch Harbor.",
+      "ogImage": "https://mosswright.example/og-image.png",
+      "ogUrl": "https://mosswright.example/about",
+      "twitterCard": "summary_large_image",
+      "jsonLdType": "LocalBusiness",
+      "pass": true
+    },
+    {
+      "page": "/gallery",
+      "title": "Project gallery | Mosswright Landscape Co.",
+      "description": "Plan drawings of sample Mosswright projects: a rain garden, a terraced slope, a lawn turned meadow, a fern garden, a courtyard and a kitchen garden.",
+      "canonical": "https://mosswright.example/gallery",
+      "ogTitle": "Project gallery | Mosswright Landscape Co.",
+      "ogDescription": "Plan drawings of sample Mosswright projects: a rain garden, a terraced slope, a lawn turned meadow, a fern garden, a courtyard and a kitchen garden.",
+      "ogImage": "https://mosswright.example/og-image.png",
+      "ogUrl": "https://mosswright.example/gallery",
+      "twitterCard": "summary_large_image",
+      "jsonLdType": "LocalBusiness",
+      "pass": true
+    },
+    {
+      "page": "/contact",
+      "title": "Contact | Mosswright Landscape Co.",
+      "description": "Call, email or send Mosswright a message. We reply within two working days and walk sites in Wrenhollow and nearby towns.",
+      "canonical": "https://mosswright.example/contact",
+      "ogTitle": "Contact | Mosswright Landscape Co.",
+      "ogDescription": "Call, email or send Mosswright a message. We reply within two working days and walk sites in Wrenhollow and nearby towns.",
+      "ogImage": "https://mosswright.example/og-image.png",
+      "ogUrl": "https://mosswright.example/contact",
+      "twitterCard": "summary_large_image",
+      "jsonLdType": "LocalBusiness",
+      "pass": true
+    },
+    {
+      "page": "/quote",
+      "title": "Get a quote | Mosswright Landscape Co.",
+      "description": "Four short steps: pick services, describe your yard, set a budget and timing, and tell us how to reach you. We reply within two working days.",
+      "canonical": "https://mosswright.example/quote",
+      "ogTitle": "Get a quote | Mosswright Landscape Co.",
+      "ogDescription": "Four short steps: pick services, describe your yard, set a budget and timing, and tell us how to reach you. We reply within two working days.",
+      "ogImage": "https://mosswright.example/og-image.png",
+      "ogUrl": "https://mosswright.example/quote",
+      "twitterCard": "summary_large_image",
+      "jsonLdType": "LocalBusiness",
+      "pass": true
+    }
+  ],
+  "files": {
+    "sitemapUrls": 6,
+    "robotsHasSitemap": true,
+    "ogImageStatus": 200,
+    "uniqueTitles": 6
+  }
+}
