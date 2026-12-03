@@ -1,5 +1,9 @@
 # Mosswright Landscape Co. — marketing website
 
+**Live demo:** https://business-website-seven-sigma.vercel.app (demo mode, made-up data)
+
+![Mosswright home page at desktop width](proof/screens/home-1440.png)
+
 **Design direction.** A landscape designer's drawing set: cool drafting-paper neutrals, spruce-green ink, one survey-flag pink for actions.
 **Type.** Young Serif for display, Atkinson Hyperlegible for body text (both through `next/font`), on a 1.25 scale from a 17 px body.
 **Shape.** 3 px corners on drawings, 8 px on fields, 14 px on panels, pill buttons; every illustration is SVG in plan-drawing style.
