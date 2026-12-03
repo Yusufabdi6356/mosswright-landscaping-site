@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, CircleCheck, LoaderCircle, Pencil } from "lucide-react";
 import { ErrorSummary, FieldError } from "./FieldError";
-import { ServiceSymbol } from "./ServiceSymbol";
+import { ServiceSymbol, serviceTone } from "./ServiceSymbol";
 import { business, formatPrice, services } from "@/lib/site";
 import { demoReference, email, type Errors, fakeSend, phone, required } from "@/lib/validate";
 
@@ -185,15 +185,15 @@ export function QuoteForm() {
         tabIndex={-1}
         role="status"
         data-testid="quote-success"
-        className="rounded-[var(--radius-panel)] border-2 border-spruce bg-sheet p-6 focus:outline-none md:p-10"
+        className="focus:outline-none"
       >
-        <CircleCheck aria-hidden="true" className="h-10 w-10 text-moss" />
+        <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-moss-pale"><CircleCheck aria-hidden="true" className="h-8 w-8 text-spruce" /></span>
         <h2 className="mt-4 font-display text-h2">Request {reference} is in.</h2>
         <p className="mt-3 max-w-[60ch] text-lg">
           Thanks, {values.name.trim().split(" ")[0]}. {business.shortName} will {values.contactBy === "phone" ? "call" : "email"} you
           within two working days to book a free site walk in {values.town}.
         </p>
-        <dl className="mt-6 grid gap-4 border-t-2 border-spruce pt-5 sm:grid-cols-3">
+        <dl className="mt-6 grid gap-4 rounded-[20px] bg-paper p-5 sm:grid-cols-3">
           <div>
             <dt className="text-sm font-bold text-shale">Services</dt>
             <dd>{chosen.map((s) => s.name).join(", ")}</dd>
@@ -229,7 +229,7 @@ export function QuoteForm() {
           return (
             <li key={name} aria-current={state === "current" ? "step" : undefined} className="min-w-0">
               <span
-                className={`block h-1.5 rounded-full ${state === "todo" ? "bg-rule" : state === "current" ? "bg-flag" : "bg-spruce"}`}
+                className={`block h-2 rounded-full ${state === "todo" ? "bg-gravel" : state === "current" ? "bg-clay" : "bg-spruce"}`}
               />
               <span className={`mt-2 flex items-center gap-1.5 text-xs sm:text-sm ${state === "current" ? "font-bold" : "text-shale"}`}>
                 {state === "done" && <Check aria-hidden="true" className="h-3.5 w-3.5 flex-none" />}
@@ -275,7 +275,9 @@ export function QuoteForm() {
                   checked={values.services.includes(s.slug)}
                   onChange={() => toggleService(s.slug)}
                 />
-                <ServiceSymbol kind={s.symbol} className="h-10 w-10 flex-none" />
+                <span aria-hidden="true" className={`inline-flex h-10 w-10 flex-none items-center justify-center rounded-full ${serviceTone[s.symbol].chip}`}>
+                  <ServiceSymbol kind={s.symbol} className="h-5 w-5" />
+                </span>
                 <span>
                   <span className="block font-bold">{s.name}</span>
                   <span className="block text-sm text-shale">
@@ -412,8 +414,8 @@ export function QuoteForm() {
             <FieldError id="quote-phone-error" message={errors.phone} />
           </div>
 
-          <section aria-labelledby="review-heading" className="rounded-[var(--radius-panel)] border border-rule bg-sheet p-5 md:p-6">
-            <h3 id="review-heading" className="font-sans text-base font-bold">
+          <section aria-labelledby="review-heading" className="rounded-[20px] bg-paper p-5 md:p-6">
+            <h3 id="review-heading" className="font-sans text-base font-extrabold tracking-normal">
               Check your request
             </h3>
             <dl className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2">
@@ -435,7 +437,7 @@ export function QuoteForm() {
         </div>
       )}
 
-      <div className="mt-10 flex flex-col-reverse gap-3 border-t border-rule pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-10 flex flex-col-reverse gap-3 border-t border-gravel pt-6 sm:flex-row sm:items-center sm:justify-between">
         {step > 0 ? (
           <button type="button" className="btn btn-secondary" onClick={back}>
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -507,7 +509,7 @@ function ReviewItem({ label, onEdit, children }: { label: string; onEdit: () => 
     <div>
       <dt className="flex items-center gap-2 text-sm font-bold text-shale">
         {label}
-        <button type="button" onClick={onEdit} className="inline-flex items-center gap-1 rounded-full px-1.5 text-spruce underline underline-offset-2 hover:decoration-flag hover:decoration-2">
+        <button type="button" onClick={onEdit} className="inline-flex items-center gap-1 rounded-full px-1.5 text-spruce underline underline-offset-2 min-h-6 hover:decoration-flag hover:decoration-2">
           <Pencil aria-hidden="true" className="h-3 w-3" />
           Edit<span className="sr-only"> {label.toLowerCase()}</span>
         </button>

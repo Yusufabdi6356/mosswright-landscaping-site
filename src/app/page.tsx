@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Info } from "lucide-react";
+import { ArrowRight, Check, Info } from "lucide-react";
 import { HeroPlan, planSchedule } from "@/components/HeroPlan";
-import { ServiceSymbol } from "@/components/ServiceSymbol";
-import { CtaBand, FlagBullet, Tag } from "@/components/Bits";
-import { formatPrice, sampleTestimonials, services, steps } from "@/lib/site";
+import { GardenArch } from "@/components/GardenArch";
+import { ServiceSymbol, serviceTone } from "@/components/ServiceSymbol";
+import { CtaBand, SunGlow } from "@/components/Bits";
+import { business, formatPrice, sampleTestimonials, services, steps } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -19,46 +20,131 @@ const heroFacts = [
   "Plants replaced free if they fail in the first season",
 ];
 
+// Step numerals: large text, each at least 3:1 on the cream card.
+const stepColours = ["text-clay", "text-sun-deep", "text-sky-deep", "text-moss"];
+
 export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-rule">
-        <div className="wrap grid gap-10 py-10 md:py-14 lg:grid-cols-12 lg:gap-12 lg:py-20">
-          <div className="lg:col-span-5 lg:pt-4">
-            <h1 className="font-display text-display">We draw your garden before we dig it.</h1>
-            <p className="mt-6 max-w-[34rem] text-lg">
+      <section className="wrap pt-2 md:pt-4">
+        <div className="on-dark relative grid overflow-hidden rounded-[28px] bg-spruce px-5 pb-5 pt-7 text-paper sm:px-10 sm:pb-10 sm:pt-12 md:rounded-[36px] lg:grid-cols-2 lg:gap-x-12 lg:px-14 lg:py-16">
+          <SunGlow className="-right-28 -top-36 h-[26rem] w-[26rem]" />
+
+          <div className="relative lg:col-start-1 lg:row-start-1 lg:self-end">
+            <p className="hidden items-center gap-2 self-start rounded-full border border-paper/30 bg-paper/10 px-3.5 py-1.5 text-[0.8125rem] font-bold sm:inline-flex">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-moss-pale" />
+              {business.tagline}
+            </p>
+            <h1 className="font-display text-[2.5rem] leading-none tracking-[-0.03em] sm:mt-5 sm:text-display">
+              We draw your garden <em className="text-sun">before</em> we dig it.
+            </h1>
+            <p className="mt-4 max-w-[30rem] text-base text-mist sm:mt-6 sm:text-lg">
               Mosswright is a design-and-build landscaping crew in Wrenhollow. Every project starts with a scaled
               planting plan, so you see what goes in the ground and what it costs before work begins.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/quote" className="btn btn-primary">
+          </div>
+
+          <figure className="relative mx-auto mt-5 w-full max-w-[33.75rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
+            <div className="aspect-square overflow-hidden rounded-[160px_160px_20px_20px] bg-water sm:aspect-[5/6] sm:rounded-[270px_270px_28px_28px]">
+              <GardenArch className="block h-full w-full" />
+            </div>
+            <figcaption className="absolute bottom-3 left-3 rounded-2xl bg-paper/95 px-3.5 py-2.5 text-spruce shadow-[0_20px_40px_-18px_rgb(0_0_0/0.5)] sm:bottom-6 sm:left-4 sm:min-w-[13rem] sm:px-[1.125rem] sm:py-3.5 lg:-left-7 lg:bottom-14">
+              <span className="block text-[0.6875rem] font-extrabold uppercase tracking-[0.07em] text-shale sm:text-xs">
+                Sample written price
+              </span>
+              <span className="mt-0.5 block font-display text-2xl font-bold sm:text-[1.875rem]">$4,850</span>
+              <span className="hidden text-[0.8125rem] font-semibold sm:block">Front beds · path · rain garden</span>
+            </figcaption>
+            <span
+              aria-hidden="true"
+              className="absolute -right-2 top-10 hidden rotate-[4deg] rounded-full bg-clay px-3.5 py-2.5 text-[0.8125rem] font-extrabold text-white sm:block lg:-right-3.5 lg:top-14"
+            >
+              Plan sheet L-1 · 1:100
+            </span>
+          </figure>
+
+          <div className="relative mt-5 lg:col-start-1 lg:row-start-2 lg:mt-8 lg:self-start">
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
+              <Link href="/quote" className="btn btn-sun min-h-[3.375rem] px-7">
                 Get a quote
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
-              <Link href="/services" className="btn btn-secondary">
-                See services and prices
+              <Link href="/services" className="btn btn-on-dark min-h-[3.25rem] px-[1.625rem]">
+                Services and prices
               </Link>
             </div>
-            <ul className="mt-10 space-y-3">
+            <ul className="mt-7 flex flex-col gap-2.5 text-sm font-semibold text-sage sm:mt-9 sm:flex-row sm:flex-wrap sm:gap-x-6">
               {heroFacts.map((f) => (
-                <li key={f} className="flex items-start gap-3">
-                  <FlagBullet className="mt-0.5 h-5 w-4 flex-none" />
+                <li key={f} className="flex items-start gap-2">
+                  <Check aria-hidden="true" className="mt-0.5 h-4 w-4 flex-none text-sun" strokeWidth={3} />
                   <span>{f}</span>
                 </li>
               ))}
             </ul>
           </div>
+        </div>
+      </section>
 
-          <figure className="lg:col-span-7">
-            <div className="rounded-sheet shadow-[0_1px_0_rgb(20_52_42/0.08),0_22px_44px_-22px_rgb(20_52_42/0.45)] lg:-rotate-[0.8deg]">
-              <HeroPlan />
-            </div>
-            <figcaption className="mt-6">
-              <p className="text-sm font-bold">Plant schedule for sheet L-1</p>
-              <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 text-sm min-[400px]:grid-cols-2 md:grid-cols-3">
+      {/* Services overview: colour tiles on desktop, colour bars on phones */}
+      <section aria-labelledby="services-heading" className="wrap pt-14 pb-6 md:pt-24 md:pb-10">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <h2 id="services-heading" className="max-w-[40rem] font-display text-h2">
+            Services, with the price on the tin.
+          </h2>
+          <p className="max-w-[26rem] text-shale md:text-lg">
+            These are starting prices for a typical city lot. Your written quote follows the site walk and only changes if
+            the job does.
+          </p>
+        </div>
+        <ul className="mt-8 grid gap-2.5 sm:grid-cols-2 sm:gap-4 md:mt-10 xl:grid-cols-5">
+          {services.map((s) => {
+            const tone = serviceTone[s.symbol];
+            return (
+              <li key={s.slug} className="sm:last:col-span-2 xl:last:col-span-1">
+                <Link
+                  href={`/services#${s.slug}`}
+                  className={`group flex h-full items-center justify-between gap-3 rounded-[22px] px-5 py-[1.125rem] transition-transform duration-200 ease-[var(--ease-soft)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:min-h-[16.25rem] sm:flex-col sm:items-start sm:justify-between sm:rounded-[28px] sm:p-[1.625rem] ${tone.tile}`}
+                >
+                  <ServiceSymbol kind={s.symbol} className="hidden h-11 w-11 sm:block" />
+                  <span className="block min-w-0 sm:w-full">
+                    <span className="block font-display text-[1.1875rem] font-bold leading-tight sm:text-[1.625rem] sm:leading-[1.1]">
+                      {s.name}
+                    </span>
+                    <span className={`mt-2 hidden text-sm sm:block ${tone.muted}`}>{s.summary}</span>
+                    <span className="mt-[1.125rem] hidden font-extrabold sm:block">
+                      from <span className={`font-display text-[1.75rem] ${tone.price}`}>{formatPrice(s.fromPrice)}</span>
+                      {s.unit && <span className="text-[0.8125rem]"> {s.unit}</span>}
+                    </span>
+                  </span>
+                  <span className={`flex-none text-right text-[0.9375rem] font-extrabold sm:hidden ${tone.price}`}>
+                    from {formatPrice(s.fromPrice)}
+                    {s.unit && <span className="block text-xs font-bold">{s.unit}</span>}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* The plan sheet, so visitors see what "a scaled plan" means */}
+      <section aria-labelledby="plan-heading" className="wrap py-10 md:py-14">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="lg:col-span-5">
+            <h2 id="plan-heading" className="font-display text-h2">
+              The plan comes first.
+            </h2>
+            <p className="mt-4 max-w-[34rem] text-shale md:text-lg">
+              This sample sheet shows the kind of drawing every project starts with: each plant named, placed and keyed to
+              a schedule, at a scale of 1:100.
+            </p>
+            <div className="mt-6 rounded-[20px] border border-rule bg-sheet p-5">
+              <p className="text-sm font-extrabold">Plant schedule for sheet L-1</p>
+              <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm min-[420px]:grid-cols-2">
                 {planSchedule.map((p) => (
                   <div key={p.code} className="flex items-baseline gap-2.5">
-                    <dt className="inline-flex h-7 w-7 flex-none translate-y-1.5 items-center justify-center rounded-full border border-spruce bg-sheet text-[0.6875rem] font-bold">
+                    <dt className="inline-flex h-7 w-7 flex-none translate-y-1.5 items-center justify-center rounded-full bg-spruce text-[0.6875rem] font-bold text-sun">
                       {p.code}
                     </dt>
                     <dd>
@@ -68,64 +154,36 @@ export default function HomePage() {
                   </div>
                 ))}
               </dl>
-            </figcaption>
+            </div>
+          </div>
+          <figure className="lg:col-span-7">
+            <div className="overflow-hidden rounded-[28px] border border-rule bg-sheet p-2 shadow-[0_22px_44px_-26px_rgb(18_61_44/0.45)] sm:p-3">
+              <div className="overflow-hidden rounded-[20px]">
+                <HeroPlan />
+              </div>
+            </div>
           </figure>
         </div>
       </section>
 
-      {/* Services overview */}
-      <section aria-labelledby="services-heading" className="py-16 md:py-24">
-        <div className="wrap">
-          <div className="grid gap-5 lg:grid-cols-12 lg:items-end">
-            <h2 id="services-heading" className="font-display text-h2 lg:col-span-6">
-              Services and starting prices
-            </h2>
-            <p className="max-w-[52ch] text-lg text-shale lg:col-span-6">
-              These are starting prices for a typical city lot. Your written quote follows the site walk and only
-              changes if the job does.
-            </p>
-          </div>
-          <ul className="mt-10 border-t-2 border-spruce">
-            {services.map((s) => (
-              <li key={s.slug} className="border-b border-rule">
-                <Link
-                  href={`/services#${s.slug}`}
-                  className="group grid grid-cols-[3rem_1fr] items-center gap-x-4 gap-y-1 px-1 py-5 transition-colors duration-150 hover:bg-sheet sm:grid-cols-[3.5rem_1fr_auto] md:grid-cols-[3.5rem_15rem_1fr_auto] md:gap-x-6 md:px-3"
-                >
-                  <ServiceSymbol kind={s.symbol} className="row-span-2 h-12 w-12 sm:row-span-1 md:h-14 md:w-14" />
-                  <span className="font-display text-h3 decoration-flag decoration-[3px] underline-offset-4 group-hover:underline">
-                    {s.name}
-                  </span>
-                  <span className="hidden text-shale md:block">{s.summary}</span>
-                  <span className="col-start-2 text-shale sm:col-start-auto sm:text-right">
-                    from <span className="font-display text-xl text-spruce">{formatPrice(s.fromPrice)}</span>
-                    {s.unit && <span> {s.unit}</span>}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* Process: a real sequence, so it is numbered */}
-      <section aria-labelledby="process-heading" className="border-y border-rule bg-sheet py-16 md:py-24">
-        <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <h2 id="process-heading" className="font-display text-h2">
-              How a project runs
-            </h2>
-            <p className="mt-4 max-w-[40ch] text-lg text-shale">
-              From first call to finished beds, a front-yard project usually takes six to ten weeks.
-            </p>
-          </div>
-          <ol className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-8">
+      <section aria-labelledby="process-heading" className="wrap py-6 md:py-12">
+        <div className="card px-5 py-7 sm:p-10 md:rounded-[36px] lg:p-12">
+          <h2 id="process-heading" className="font-display text-h2">
+            How a project runs
+          </h2>
+          <p className="mt-2 text-shale md:text-lg">
+            From first call to finished beds, a front-yard project usually takes six to ten weeks.
+          </p>
+          <ol className="mt-7 grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
             {steps.map((step, i) => (
-              <li key={step.title} className="flex gap-4">
-                <Tag>{i + 1}</Tag>
+              <li key={step.title} className="flex gap-3.5 sm:block">
+                <span aria-hidden="true" className={`font-display text-[2.125rem] font-bold leading-none sm:text-[4rem] ${stepColours[i]}`}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <div>
-                  <h3 className="font-display text-h3">{step.title}</h3>
-                  <p className="mt-2 text-shale">{step.text}</p>
+                  <h3 className="font-sans text-lg font-extrabold tracking-normal sm:mt-3 sm:text-[1.1875rem]">{step.title}</h3>
+                  <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-shale sm:text-base">{step.text}</p>
                 </div>
               </li>
             ))}
@@ -134,33 +192,36 @@ export default function HomePage() {
       </section>
 
       {/* Sample testimonials */}
-      <section aria-labelledby="testimonials-heading" className="py-16 md:py-24">
-        <div className="wrap">
-          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-            <h2 id="testimonials-heading" className="font-display text-h2">
-              What clients say
-            </h2>
-            <p className="inline-flex max-w-[44ch] items-start gap-2 self-start rounded-[var(--radius-field)] border-2 border-dashed border-shale px-4 py-2.5 text-sm font-bold md:self-auto">
-              <Info aria-hidden="true" className="mt-0.5 h-4 w-4 flex-none" />
-              Sample testimonials. These are placeholder quotes written for this demo, not reviews from real customers.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
-            {sampleTestimonials.map((t, i) => (
-              <figure key={t.project} className={i === 0 ? "lg:col-span-6" : "lg:col-span-3"}>
-                <span aria-hidden="true" className="block font-display text-6xl leading-[0.6] text-flag">
-                  &ldquo;
-                </span>
-                <blockquote className={`mt-3 ${i === 0 ? "font-display text-[1.625rem] leading-snug" : "text-lg"}`}>
-                  <p>{t.quote}</p>
-                </blockquote>
-                <figcaption className="mt-5 flex flex-wrap items-center gap-2 text-sm">
-                  <span className="rounded-full bg-paper-deep px-2.5 py-0.5 font-bold">{t.who}</span>
-                  <span className="text-shale">{t.project}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+      <section aria-labelledby="testimonials-heading" className="wrap pt-10 md:pt-16">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <h2 id="testimonials-heading" className="font-display text-h2">
+            What clients say
+          </h2>
+          <p className="inline-flex max-w-[46ch] items-start gap-2 self-start rounded-2xl border-2 border-dashed border-shale px-4 py-2.5 text-sm font-bold md:self-auto">
+            <Info aria-hidden="true" className="mt-0.5 h-4 w-4 flex-none" />
+            Sample testimonials. These are placeholder quotes written for this demo, not reviews from real customers.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-4 lg:grid-cols-12 lg:gap-5">
+          {sampleTestimonials.map((t, i) => (
+            <figure
+              key={t.project}
+              className={`flex flex-col rounded-[28px] p-6 text-spruce sm:p-9 md:rounded-[32px] ${
+                i === 0 ? "bg-moss-pale lg:col-span-6" : "bg-moss-light lg:col-span-3"
+              }`}
+            >
+              <p className="text-xs font-extrabold uppercase tracking-[0.08em]">Sample testimonial · not a real review</p>
+              <blockquote
+                className={`mt-4 flex-1 font-display font-medium ${i === 0 ? "text-[1.5rem] leading-[1.3] sm:text-[1.75rem]" : "text-[1.25rem] leading-[1.35]"}`}
+              >
+                <p>&ldquo;{t.quote}&rdquo;</p>
+              </blockquote>
+              <figcaption className="mt-5 flex flex-wrap items-center gap-2 text-sm font-bold">
+                <span className="rounded-full bg-spruce px-2.5 py-0.5 text-paper">{t.who}</span>
+                <span>{t.project}</span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 

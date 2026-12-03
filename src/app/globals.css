@@ -2,54 +2,64 @@
 
 /*
   Mosswright design tokens
-  Direction: a landscape designer's drawing set. Cool drafting paper, spruce ink,
-  survey-flag pink for actions. Young Serif for display, Atkinson Hyperlegible for text.
+  Direction: a sunny garden plan. Cream page, forest-green ink and panels, colour-blocked
+  service tiles (terracotta, sun, sky, blush, moss). Fraunces for display, Manrope for text.
+  Terracotta #e2673a is decorative only; white text sits on the darker clay #c4502a (4.6:1).
 */
 @theme {
-  --color-paper: #f1f3ee;
-  --color-paper-deep: #e3e8de;
-  --color-sheet: #fbfcf9;
-  --color-spruce: #14342a;
-  --color-spruce-soft: #24503f;
-  --color-moss: #4e7a3a;
-  --color-moss-pale: #b9cfa3;
-  --color-flag: #ff6fa8;
-  --color-flag-soft: #ff8cbb;
-  --color-shale: #4a5d66;
-  --color-water: #c4d9de;
-  --color-gravel: #d5dbcf;
-  --color-rule: #c5ccbf;
-  --color-field: #6b7b72;
-  --color-error: #b3261e;
+  --color-paper: #f7f0e3;
+  --color-paper-deep: #efe4cc;
+  --color-sheet: #fffaf0;
+  --color-spruce: #123d2c;
+  --color-spruce-soft: #1d5240;
+  --color-moss: #5c9a46;
+  --color-moss-pale: #8fbf5a;
+  --color-moss-light: #c6df9f;
+  --color-flag: #e2673a;
+  --color-clay: #c4502a;
+  --color-clay-deep: #a9411f;
+  --color-sun: #f4b740;
+  --color-sun-deep: #b7791a;
+  --color-sky: #7cc4e4;
+  --color-sky-deep: #3f8fb4;
+  --color-blush: #f2a7a0;
+  --color-shale: #4b5f52;
+  --color-mist: #e3ebe2;
+  --color-sage: #cfdccd;
+  --color-water: #bfe3ef;
+  --color-gravel: #e9d7b4;
+  --color-rule: #eadfc8;
+  --color-field: #6b7d70;
+  --color-error: #a9411f;
 
-  /* Type scale: ratio ~1.25 from a 17px body */
+  /* Type scale from a 17px body */
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.45;
   --text-sm: 0.9375rem;
   --text-sm--line-height: 1.5;
   --text-base: 1.0625rem;
   --text-base--line-height: 1.6;
-  --text-lg: 1.25rem;
-  --text-lg--line-height: 1.5;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.6;
   --text-h3: 1.5rem;
-  --text-h3--line-height: 1.25;
-  --text-h2: clamp(1.875rem, 1.45rem + 1.6vw, 2.5rem);
-  --text-h2--line-height: 1.12;
-  --text-h1: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem);
-  --text-h1--line-height: 1.06;
-  --text-display: clamp(2.5rem, 1.55rem + 4.4vw, 4.75rem);
-  --text-display--line-height: 1;
+  --text-h3--line-height: 1.2;
+  --text-h2: clamp(2rem, 1.4rem + 2.2vw, 3.375rem);
+  --text-h2--line-height: 1.04;
+  --text-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --text-h1--line-height: 1;
+  --text-display: clamp(2.5rem, 1.2rem + 5.2vw, 5.25rem);
+  --text-display--line-height: 0.98;
 
-  --radius-sheet: 3px;
-  --radius-field: 8px;
-  --radius-panel: 14px;
+  --radius-sheet: 20px;
+  --radius-field: 14px;
+  --radius-panel: 28px;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --font-display: var(--font-young-serif), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -77,7 +87,8 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 500;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
@@ -86,7 +97,7 @@
   }
 
   ::selection {
-    background: var(--color-flag);
+    background: var(--color-sun);
     color: var(--color-spruce);
   }
 
@@ -96,8 +107,12 @@
     border-radius: 4px;
   }
 
+  /* Focus ring colour per surface, each at least 3:1 against it */
   .on-dark {
-    --focus-ring: var(--color-flag);
+    --focus-ring: var(--color-sun);
+  }
+  .on-clay {
+    --focus-ring: #ffffff;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -110,7 +125,7 @@
 @layer components {
   .wrap {
     width: 100%;
-    max-width: 74rem;
+    max-width: 82.5rem;
     margin-inline: auto;
     padding-inline: 1rem;
   }
@@ -125,16 +140,16 @@
     }
   }
 
-  /* Buttons: pill for actions, so they never read as content panels */
+  /* Buttons: always pills */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 2.875rem;
-    padding: 0.625rem 1.375rem;
+    min-height: 3rem;
+    padding: 0.625rem 1.5rem;
     border-radius: 999px;
-    font-weight: 700;
+    font-weight: 800;
     font-size: var(--text-base);
     line-height: 1.2;
     text-decoration: none;
@@ -148,12 +163,26 @@
     transform: translateY(1px);
   }
   .btn-primary {
-    background: var(--color-flag);
-    color: var(--color-spruce);
-    box-shadow: inset 0 -2px 0 rgb(20 52 42 / 0.18);
+    background: var(--color-clay);
+    color: #ffffff;
   }
   .btn-primary:hover {
-    background: var(--color-flag-soft);
+    background: var(--color-clay-deep);
+    color: #ffffff;
+  }
+  .btn-sun {
+    background: var(--color-sun);
+    color: var(--color-spruce);
+  }
+  .btn-sun:hover {
+    background: #f7c766;
+  }
+  .btn-white {
+    background: #ffffff;
+    color: var(--color-spruce);
+  }
+  .btn-white:hover {
+    background: var(--color-sheet);
   }
   .btn-secondary {
     border: 2px solid var(--color-spruce);
@@ -165,16 +194,25 @@
     color: var(--color-paper);
   }
   .btn-on-dark {
-    border: 2px solid var(--color-paper);
+    border: 2px solid rgb(247 240 227 / 0.55);
     color: var(--color-paper);
   }
   .btn-on-dark:hover {
     background: var(--color-paper);
+    border-color: var(--color-paper);
     color: var(--color-spruce);
+  }
+  .btn-on-clay {
+    border: 2px solid #ffffff;
+    color: #ffffff;
+  }
+  .btn-on-clay:hover {
+    background: #ffffff;
+    color: var(--color-clay-deep);
   }
   .btn[disabled],
   .btn[aria-disabled="true"] {
-    opacity: 0.7;
+    opacity: 0.75;
     cursor: progress;
   }
 
@@ -190,11 +228,21 @@
     text-decoration-thickness: 3px;
     text-decoration-color: var(--color-flag);
   }
+  .on-dark .link:hover {
+    text-decoration-color: var(--color-sun);
+  }
+
+  /* Cream card used for forms and panels */
+  .card {
+    border-radius: var(--radius-panel);
+    border: 1px solid var(--color-rule);
+    background: var(--color-sheet);
+  }
 
   /* Form fields */
   .field-label {
     display: block;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 0.375rem;
   }
   .field-hint {
@@ -206,11 +254,11 @@
   }
   .field {
     width: 100%;
-    min-height: 2.875rem;
-    padding: 0.625rem 0.875rem;
+    min-height: 3rem;
+    padding: 0.625rem 1rem;
     border: 1.5px solid var(--color-field);
     border-radius: var(--radius-field);
-    background: var(--color-sheet);
+    background: #ffffff;
     color: var(--color-spruce);
     font: inherit;
     transition: border-color 120ms ease, box-shadow 120ms ease;
@@ -219,9 +267,10 @@
     border-color: var(--color-spruce);
   }
   .field:focus-visible {
-    outline: none;
+    outline: 3px solid var(--color-spruce);
+    outline-offset: 2px;
     border-color: var(--color-spruce);
-    box-shadow: 0 0 0 3px var(--color-flag);
+    border-radius: var(--radius-field);
   }
   .field[aria-invalid="true"] {
     border-color: var(--color-error);
@@ -233,10 +282,10 @@
   }
   select.field {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2314342a' stroke-width='2'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23123d2c' stroke-width='2'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 0.875rem center;
-    padding-right: 2.5rem;
+    background-position: right 1rem center;
+    padding-right: 2.75rem;
   }
   .field-error {
     display: flex;
@@ -254,10 +303,11 @@
     display: flex;
     gap: 0.75rem;
     align-items: flex-start;
+    min-height: 3rem;
     padding: 0.875rem 1rem;
-    border: 1.5px solid var(--color-rule);
-    border-radius: var(--radius-field);
-    background: var(--color-sheet);
+    border: 1.5px solid var(--color-gravel);
+    border-radius: 18px;
+    background: #ffffff;
     cursor: pointer;
     transition: border-color 120ms ease, background-color 120ms ease;
   }
@@ -266,8 +316,8 @@
   }
   .choice:has(input:checked) {
     border-color: var(--color-spruce);
-    background: #e9f0e3;
-    box-shadow: inset 4px 0 0 var(--color-moss);
+    background: #eef5e2;
+    box-shadow: inset 0 0 0 1px var(--color-spruce);
   }
   .choice:has(input:focus-visible) {
     outline: 3px solid var(--color-spruce);
@@ -289,7 +339,7 @@
   }
 }
 
-/* The one orchestrated moment: the hero plan draws itself once on load. */
+/* The plan sheet draws itself once on load. */
 @layer utilities {
   @media (prefers-reduced-motion: no-preference) {
     .plan-draw {

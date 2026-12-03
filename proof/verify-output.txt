@@ -1,5 +1,11 @@
+
+> mosswright-landscape-site@1.0.0 verify
+> node scripts/verify.mjs
+
+(node:15604) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
 {
-  "ranAt": "2026-12-02T12:02:56.628Z",
+  "ranAt": "2026-12-03T10:01:19.736Z",
   "browser": "Microsoft Edge (installed) via playwright-core, channel msedge, headless",
   "overflowChecks": "24/24 pass",
   "menuChecks": "4/4 pass",

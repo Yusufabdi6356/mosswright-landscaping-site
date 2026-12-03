@@ -1,24 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible, Young_Serif } from "next/font/google";
+import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { business, SITE_URL } from "@/lib/site";
 import { localBusinessJsonLd } from "@/lib/seo";
 
-const youngSerif = Young_Serif({
-  weight: "400",
+const fraunces = Fraunces({
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
-  variable: "--font-young-serif",
+  variable: "--font-fraunces",
 });
 
-const atkinson = Atkinson_Hyperlegible({
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
+const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-atkinson",
+  variable: "--font-manrope",
 });
 
 export const metadata: Metadata = {
@@ -35,14 +34,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f1f3ee",
+  themeColor: "#f7f0e3",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-US" className={`${youngSerif.variable} ${atkinson.variable}`}>
+    <html lang="en-US" className={`${fraunces.variable} ${manrope.variable}`}>
       <body className="flex min-h-dvh flex-col bg-paper font-sans text-spruce antialiased">
         <script
           type="application/ld+json"

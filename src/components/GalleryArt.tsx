@@ -4,15 +4,15 @@ import { blobPath, branchPath, burstPath, scallopPath } from "@/lib/geometry";
 // Hand-built SVG drawings of sample projects, in the same plan-drawing language as
 // the hero. No photographs are used anywhere on the site.
 
-const INK = "#14342a";
-const MOSS = "#4e7a3a";
-const LEAF = "#b9cfa3";
-const WATER = "#c4d9de";
-const SHALE = "#4a5d66";
-const GRAVEL = "#d5dbcf";
-const DEEP = "#e3e8de";
-const SHEET = "#fbfcf9";
-const FLAG = "#ff6fa8";
+const INK = "#123d2c";
+const MOSS = "#5c9a46";
+const LEAF = "#b5d48c";
+const WATER = "#bfe3ef";
+const SHALE = "#3d6b80";
+const GRAVEL = "#e9d7b4";
+const DEEP = "#efe4cc";
+const SHEET = "#fffaf0";
+const FLAG = "#e2673a";
 
 function Tree({ x, y, r, bumps = 9, rot = 0.4 }: { x: number; y: number; r: number; bumps?: number; rot?: number }) {
   return (

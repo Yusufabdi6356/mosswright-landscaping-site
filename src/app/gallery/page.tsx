@@ -10,15 +10,8 @@ export const metadata = pageMeta({
   path: "/gallery",
 });
 
-// Uneven spans so the grid reads like a pinned-up drawing set, not a row of equal cards.
-const spans = [
-  "md:col-span-7",
-  "md:col-span-5 md:mt-16",
-  "md:col-span-5",
-  "md:col-span-7 md:-mt-10",
-  "md:col-span-6",
-  "md:col-span-6 md:mt-12",
-];
+// Number chips cycle through the accent colours; each pair passes AA for its text.
+const chips = ["bg-clay text-white", "bg-sun text-spruce", "bg-spruce text-sun", "bg-sky text-spruce", "bg-blush text-spruce", "bg-moss-pale text-spruce"];
 
 export default function GalleryPage() {
   return (
@@ -27,21 +20,21 @@ export default function GalleryPage() {
         title="Six gardens, drawn from above"
         intro="We show our work the way we plan it: as scaled drawings. Each sheet below is a sample project of the kind we build, redrawn for this site."
       >
-        <p className="mt-4 max-w-[60ch] text-sm text-shale">
+        <p className="mt-4 max-w-[60ch] text-sm font-semibold text-sage">
           These are illustrations of sample projects, not photographs of finished client gardens.
         </p>
       </PageHead>
 
-      <section aria-label="Project drawings" className="py-14 md:py-20">
-        <ul className="wrap grid gap-12 md:grid-cols-12 md:gap-x-10 md:gap-y-16">
+      <section aria-label="Project drawings" className="wrap pt-10 md:pt-16">
+        <ul className="grid gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-3">
           {gallery.map((item, i) => (
-            <li key={item.id} className={spans[i]}>
-              <figure className="group">
-                <div className="overflow-hidden rounded-[var(--radius-sheet)] shadow-[0_1px_0_rgb(20_52_42/0.08),0_18px_36px_-24px_rgb(20_52_42/0.5)] transition-transform duration-300 ease-[var(--ease-soft)] group-hover:-translate-y-0.5 motion-reduce:transition-none">
+            <li key={item.id}>
+              <figure className="group card flex h-full flex-col p-2.5 sm:p-3">
+                <div className="overflow-hidden rounded-[20px] transition-transform duration-300 ease-[var(--ease-soft)] group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
                   <GalleryArt item={item} className="block h-auto w-full" />
                 </div>
-                <figcaption className="mt-4 grid gap-1 sm:grid-cols-[2.5rem_1fr] sm:gap-x-3">
-                  <span aria-hidden="true" className="hidden h-8 w-8 items-center justify-center rounded-full border-[1.5px] border-spruce text-xs font-bold sm:inline-flex">
+                <figcaption className="flex flex-1 gap-3 px-3 pt-5 pb-4 sm:px-4">
+                  <span aria-hidden="true" className={`inline-flex h-9 w-9 flex-none items-center justify-center rounded-full text-xs font-extrabold ${chips[i % chips.length]}`}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
@@ -49,7 +42,7 @@ export default function GalleryPage() {
                     <p className="mt-1 text-sm font-bold text-shale">
                       {item.place} · {item.services.join(", ")}
                     </p>
-                    <p className="mt-2 max-w-[52ch] text-shale">{item.caption}</p>
+                    <p className="mt-2 text-shale">{item.caption}</p>
                   </div>
                 </figcaption>
               </figure>

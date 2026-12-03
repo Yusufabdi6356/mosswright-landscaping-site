@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { LogoMark } from "./Brand";
 import { business, nav } from "@/lib/site";
 
@@ -64,16 +64,15 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-rule bg-paper">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-spruce focus:px-4 focus:py-2 focus:font-bold focus:text-paper"
+        className="on-dark sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-spruce focus:px-4 focus:py-2 focus:font-bold focus:text-paper"
       >
         Skip to content
       </a>
-      <div className="wrap flex h-16 items-center justify-between gap-3 lg:h-[4.5rem]">
-        <Link href="/" className="group flex min-w-0 items-center gap-2.5" onClick={closeMenu}>
-          <LogoMark className="h-9 w-9 flex-none transition-transform duration-300 ease-[var(--ease-soft)] group-hover:rotate-12 motion-reduce:transition-none motion-reduce:group-hover:rotate-0" />
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-[1.375rem] leading-none">Mosswright</span>
-            <span className="mt-1 text-xs leading-none text-shale">Landscape Co.</span>
+      <div className="wrap flex h-[4.5rem] items-center justify-between gap-3">
+        <Link href="/" className="group flex min-h-11 min-w-0 items-center gap-2.5" onClick={closeMenu}>
+          <LogoMark className="h-8 w-8 flex-none transition-transform duration-300 ease-[var(--ease-soft)] group-hover:-rotate-12 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 sm:h-[2.375rem] sm:w-[2.375rem]" />
+          <span className="font-display text-[1.1875rem] font-bold leading-none tracking-[-0.01em] sm:text-[1.375rem]">
+            Mosswright<span className="sr-only"> Landscape Co., home</span>
           </span>
         </Link>
 
@@ -86,12 +85,12 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={current ? "page" : undefined}
-                    className={`relative rounded-full px-4 py-2 font-bold transition-colors duration-150 hover:bg-paper-deep ${
+                    className={`relative inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.9375rem] font-bold transition-colors duration-150 hover:bg-paper-deep ${
                       current ? "bg-paper-deep" : ""
                     }`}
                   >
                     {item.label}
-                    {current && <span aria-hidden="true" className="absolute inset-x-4 -bottom-0.5 h-[3px] rounded-full bg-flag" />}
+                    {current && <span aria-hidden="true" className="absolute inset-x-3.5 bottom-1.5 h-[3px] rounded-full bg-flag" />}
                   </Link>
                 </li>
               );
@@ -100,23 +99,19 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex flex-none items-center gap-2">
-          <a href={business.phoneHref} className="link mr-3 hidden items-center gap-2 font-bold xl:inline-flex">
-            <Phone aria-hidden="true" className="h-4 w-4" />
-            {business.phone}
-          </a>
-          <Link href="/quote" className="btn btn-primary hidden min-h-10! px-4! sm:inline-flex" onClick={closeMenu}>
+          <Link href="/quote" className="btn btn-primary hidden min-h-[2.875rem]! px-[1.375rem]! text-[0.9375rem]! sm:inline-flex lg:ml-2" onClick={closeMenu}>
             Get a quote
           </Link>
           <button
             ref={buttonRef}
             type="button"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-spruce px-3.5 py-1.5 font-bold transition-colors hover:bg-spruce hover:text-paper lg:hidden"
+            className="on-dark inline-flex h-[2.875rem] w-[2.875rem] items-center justify-center rounded-full bg-spruce text-paper transition-colors hover:bg-spruce-soft lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
-            <span className="max-[359px]:sr-only">{open ? "Close" : "Menu"}</span>
+            <span className="sr-only">Menu</span>
           </button>
         </div>
       </div>
@@ -124,26 +119,28 @@ export function SiteHeader() {
       <div
         id="mobile-menu"
         ref={panelRef}
-        className={`fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-rule bg-paper transition-[opacity,transform,visibility] duration-200 ease-[var(--ease-soft)] motion-reduce:transition-none lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 top-[4.5rem] z-40 overflow-y-auto bg-paper transition-[opacity,transform,visibility] duration-200 ease-[var(--ease-soft)] motion-reduce:transition-none lg:hidden ${
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
         }`}
       >
         <div className="wrap flex min-h-full flex-col py-6">
           <nav aria-label="Main menu">
-            <ul>
+            <ul className="space-y-2">
               {[{ href: "/", label: "Home" }, ...nav].map((item) => {
                 const current = item.href === "/" ? pathname === "/" : isCurrent(pathname, item.href);
                 return (
-                  <li key={item.href} className="border-b border-rule">
+                  <li key={item.href}>
                     <Link
                       href={item.href}
                       aria-current={current ? "page" : undefined}
                       onClick={closeMenu}
-                      className="flex items-center justify-between py-4 font-display text-[1.75rem] leading-tight"
+                      className={`flex min-h-14 items-center justify-between rounded-[20px] px-5 py-3 font-display text-[1.75rem] leading-tight ${
+                        current ? "bg-sheet ring-1 ring-rule" : "hover:bg-paper-deep"
+                      }`}
                     >
                       {item.label}
                       {current && (
-                        <span className="rounded-full bg-paper-deep px-3 py-1 font-sans text-sm font-bold">You are here</span>
+                        <span className="rounded-full bg-sun px-3 py-1 font-sans text-sm font-bold text-spruce">You are here</span>
                       )}
                     </Link>
                   </li>
@@ -151,7 +148,7 @@ export function SiteHeader() {
               })}
             </ul>
           </nav>
-          <Link href="/quote" onClick={closeMenu} className="btn btn-primary mt-8 w-full">
+          <Link href="/quote" onClick={closeMenu} className="btn btn-primary mt-8 min-h-[3.375rem] w-full">
             Get a quote
           </Link>
           <div className="mt-8 space-y-1 text-shale">

@@ -81,9 +81,9 @@ export function ContactForm() {
         tabIndex={-1}
         role="status"
         data-testid="contact-success"
-        className="rounded-[var(--radius-panel)] border-2 border-spruce bg-sheet p-6 focus:outline-none md:p-8"
+        className="focus:outline-none"
       >
-        <CircleCheck aria-hidden="true" className="h-10 w-10 text-moss" />
+        <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-moss-pale"><CircleCheck aria-hidden="true" className="h-8 w-8 text-spruce" /></span>
         <h2 className="mt-4 font-display text-h2">Thanks, {values.name.trim().split(" ")[0]}. Message received.</h2>
         <p className="mt-3 text-lg">
           Your reference is <strong>{reference}</strong>. We reply within two working days, to{" "}

@@ -29,7 +29,7 @@ export function ErrorSummary({
       tabIndex={-1}
       role="alert"
       data-testid="error-summary"
-      className="mb-8 rounded-[var(--radius-field)] border-2 border-error bg-sheet p-4 focus:outline-none focus-visible:outline-3 focus-visible:outline-spruce"
+      className="mb-8 rounded-[20px] border-2 border-error bg-white p-4 sm:p-5 focus:outline-none focus-visible:outline-3 focus-visible:outline-spruce"
     >
       <p className="font-bold text-error">
         {list.length === 1 ? "One thing needs fixing" : `${list.length} things need fixing`} before we can send this:
